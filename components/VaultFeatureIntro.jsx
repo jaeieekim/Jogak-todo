@@ -23,18 +23,18 @@ export default function VaultFeatureIntro({ onClose, onView }) {
       />
 
       {/* 카드 — Figma 기준 330px, 헤딩 top 48px/닫기 top·right 24px 그대로 */}
-      <div className="absolute left-1/2 top-1/2 z-10 w-[330px] max-w-[calc(100vw-48px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-24 bg-bg-default shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
+      <div className="absolute left-1/2 top-1/2 z-10 w-[330px] max-w-[calc(100vw-48px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-24 bg-background-default shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
         <button
           type="button"
           aria-label="닫기"
           onClick={onClose}
-          className="absolute z-10 flex h-24px w-24px items-center justify-center text-text-dim"
+          className="absolute z-10 flex h-24px w-24px items-center justify-center text-text-subtler"
           style={{ top: 'var(--spacing-24)', right: 'var(--spacing-24)' }}
         >
           <CloseIcon size={16} />
         </button>
 
-        <h2 className="px-24px pt-48px text-center text-17 font-bold text-text-primary">
+        <h2 className="px-24px pt-48px text-center text-17 font-bold text-text-bold">
           캐릭터 젤리 보관소가 생겼어요!
         </h2>
 
@@ -46,14 +46,14 @@ export default function VaultFeatureIntro({ onClose, onView }) {
           <button
             type="button"
             onClick={onView}
-            className="h-48px rounded-12 bg-brand-primary text-17 font-semibold text-text-on-brand transition active:scale-[0.98]"
+            className="h-48px rounded-12 bg-action-primary text-17 font-semibold text-text-on-primary transition active:scale-[0.98]"
           >
             지금 바로 둘러보기
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="h-48px rounded-12 bg-bg-surface text-17 font-semibold text-text-secondary transition active:scale-[0.98]"
+            className="h-48px rounded-12 bg-surface-default text-17 font-semibold text-text-default transition active:scale-[0.98]"
           >
             나중에 볼게요
           </button>
@@ -80,7 +80,7 @@ export default function VaultFeatureIntro({ onClose, onView }) {
                 onView();
                 router.push('/vault');
               }}
-              className="pointer-events-auto flex flex-1 flex-col items-center justify-center gap-4px text-brand-primary"
+              className="pointer-events-auto flex flex-1 flex-col items-center justify-center gap-4px text-action-primary"
             >
               <VaultIcon />
               <span className="text-12 font-medium">보관소</span>

@@ -41,8 +41,8 @@ export default function TodoCard({
       onDrop={onDrop}
       className={`rounded-16 px-24px py-20px transition duration-[96ms] ease-out ${
         isCollapsed && !isResplitting
-          ? 'bg-bg-tint'
-          : 'border border-border bg-bg-default shadow-[0_1px_3px_rgba(25,31,40,0.04)] hover:border-border-strong'
+          ? 'bg-surface-primary-subtle'
+          : 'border border-border bg-background-default shadow-[0_1px_3px_rgba(25,31,40,0.04)] hover:border-border-strong'
       }`}
     >
       {/* 헤더 행 — 체크 기능 없는 타이틀. 체크박스가 체크리스트로 이동해 64px 탭 타겟 근거가 없어져 32px 토큰으로 축소 */}
@@ -58,7 +58,7 @@ export default function TodoCard({
         <div className="flex min-w-0 flex-1 items-center gap-24px">
           <span
             className={`truncate text-15 font-medium ${
-              isComplete ? 'text-text-muted' : 'text-text-secondary'
+              isComplete ? 'text-text-subtle' : 'text-text-default'
             }`}
           >
             {todo.text}
@@ -73,7 +73,7 @@ export default function TodoCard({
               e.stopPropagation();
               onToggleMenu(todo.id);
             }}
-            className="flex h-32px w-32px items-center justify-center rounded-8 text-text-muted transition duration-[96ms] ease-out active:scale-[0.98]"
+            className="flex h-32px w-32px items-center justify-center rounded-8 text-text-subtle transition duration-[96ms] ease-out active:scale-[0.98]"
           >
             <DotsIcon />
           </button>
@@ -90,7 +90,7 @@ export default function TodoCard({
               />
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 z-20 w-max rounded-12 border border-border bg-bg-default py-8px shadow-[0_8px_24px_rgba(25,31,40,0.08)]"
+                className="absolute right-0 z-20 w-max rounded-12 border border-border bg-background-default py-8px shadow-[0_8px_24px_rgba(25,31,40,0.08)]"
               >
                 <MenuItem onClick={() => onStartEdit(todo.id)}>스텝 편집</MenuItem>
                 <MenuItem onClick={() => onResplit(todo.id)}>할일 다시 쪼개기</MenuItem>
@@ -107,7 +107,7 @@ export default function TodoCard({
       {isResplitting && (
         <div className="flex items-center justify-center gap-8px pt-20px">
           <ResplitLoader />
-          <span className="text-14 font-normal text-text-dim">쪼개는 중이에요</span>
+          <span className="text-14 font-normal text-text-subtler">쪼개는 중이에요</span>
         </div>
       )}
 
@@ -124,18 +124,18 @@ export default function TodoCard({
                     maxLength={40}
                     autoFocus={step.text === ''}
                     onChange={(e) => onEditStepText(todo.id, step.id, e.target.value)}
-                    className="min-w-0 flex-1 rounded-8 bg-bg-surface px-12px py-8px text-17 font-normal text-text-primary outline-none focus:ring-2 focus:ring-brand-primary"
+                    className="min-w-0 flex-1 rounded-8 bg-surface-default px-12px py-8px text-17 font-normal text-text-bold outline-none focus:ring-2 focus:ring-action-primary"
                   />
                 ) : (
                   <span
                     className={`min-w-0 flex-1 text-15 font-normal ${
-                      step.checked ? 'text-text-dim' : 'text-text-secondary'
+                      step.checked ? 'text-text-subtler' : 'text-text-default'
                     }`}
                   >
                     {step.text}
                   </span>
                 )}
-                <span className="shrink-0 text-12 font-normal tabular-nums text-text-dim">
+                <span className="shrink-0 text-12 font-normal tabular-nums text-text-subtler">
                   {step.minutes}분
                 </span>
                 <Checkbox
@@ -154,19 +154,19 @@ export default function TodoCard({
                   value={todo.text}
                   maxLength={50}
                   onChange={(e) => onEditOriginalText(todo.id, e.target.value)}
-                  className="min-w-0 flex-1 rounded-8 bg-bg-surface px-12px py-8px text-17 font-normal text-text-primary outline-none focus:ring-2 focus:ring-brand-primary"
+                  className="min-w-0 flex-1 rounded-8 bg-surface-default px-12px py-8px text-17 font-normal text-text-bold outline-none focus:ring-2 focus:ring-action-primary"
                 />
               ) : (
                 <span
                   className={`min-w-0 flex-1 text-15 font-normal ${
-                    todo.originalChecked ? 'text-text-dim' : 'text-text-secondary'
+                    todo.originalChecked ? 'text-text-subtler' : 'text-text-default'
                   }`}
                 >
                   {todo.text}
                 </span>
               )}
               {/* 원본 할일 행은 시간 뱃지를 invisible로 유지해 행 구조를 통일함 (경계 착시 방지) */}
-              <span className="invisible shrink-0 text-12 font-normal tabular-nums text-text-dim" aria-hidden="true">
+              <span className="invisible shrink-0 text-12 font-normal tabular-nums text-text-subtler" aria-hidden="true">
                 0분
               </span>
               <Checkbox
@@ -206,7 +206,7 @@ function ResplitLoader() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="h-[6px] w-[6px] rounded-full bg-brand-primary animate-loader-pulse"
+          className="h-[6px] w-[6px] rounded-full bg-action-primary animate-loader-pulse"
           style={{ animationDelay: `${i * 150}ms` }}
         />
       ))}
@@ -220,7 +220,7 @@ export function ProgressDots({ filled, total }) {
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-[6px] w-[6px] rounded-full ${i < filled ? 'bg-brand-primary' : 'bg-border-strong'}`}
+          className={`h-[6px] w-[6px] rounded-full ${i < filled ? 'bg-action-primary' : 'bg-border-strong'}`}
         />
       ))}
     </span>
@@ -240,7 +240,7 @@ function Checkbox({ checked, onToggle, label }) {
     >
       <span
         className={`flex h-[24px] w-[24px] items-center justify-center rounded-full border-[1.5px] duration-[96ms] ease-out ${
-          checked ? 'border-brand-primary bg-brand-primary' : 'border-border-strong bg-transparent'
+          checked ? 'border-action-primary bg-action-primary' : 'border-border-strong bg-transparent'
         }`}
       >
         {checked && <CheckIcon />}
@@ -255,7 +255,7 @@ function MenuItem({ children, onClick, danger = false }) {
       type="button"
       onClick={onClick}
       className={`block w-full px-16px py-12px text-left text-15 font-normal ${
-        danger ? 'text-status-danger' : 'text-text-secondary'
+        danger ? 'text-status-danger' : 'text-text-default'
       }`}
     >
       {children}
@@ -265,7 +265,7 @@ function MenuItem({ children, onClick, danger = false }) {
 
 function CheckIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-on-brand">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-text-on-primary">
       <path
         d="M5 12.5L10 17.5L19 7"
         stroke="currentColor"

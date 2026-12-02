@@ -85,34 +85,34 @@
 - 헤더 행 높이 `spacing/32`(32px). 체크 컨트롤은 행 오른쪽 배치.
   - 원래 64px, 이후 44px를 거쳐 현재 `spacing/32` 토큰으로 정착. 체크박스가 헤더에서 체크리스트 쪽으로 이동하면서 64px의 근거(탭 타겟)가 사라졌고, 44px 자체도 스페이싱 토큰이 아니어서(시각적 상하 여백 팽창의 원인이기도 했음) 토큰 스케일 안의 32px로 축소함.
 - 헤더 행과 체크리스트 사이 간격: `spacing/20`.
-- 진행 도트: 지름 6px, 원 사이 간격 `spacing/4`. 미체크 `border/strong`, 체크 `brand/primary`.
-  - **예외 사유**: 체크·도트는 상태 피드백이 아니라 브랜드 경험의 핵심 접점이므로, 완료 표시에 상태색(`status/success`) 대신 `brand`를 사용한다.
+- 진행 도트: 지름 6px, 원 사이 간격 `spacing/4`. 미체크 `color/border/strong`, 체크 `color/action/primary`.
+  - **예외 사유**: 체크·도트는 상태 피드백이 아니라 브랜드 경험의 핵심 접점이므로, 완료 표시에 상태색(`color/status/success`) 대신 `color/action/primary`를 사용한다.
 - 라운드 `radius/16`.
   - **예외 사유**: 할일 카드는 서비스 시그니처 요소로 `radius/16`을 사용한다(일반 컴포넌트 12px 상한 예외). 임의 값이 아니라 시트·모달에 쓰이는 기존 `radius/16` 토큰을 그대로 재사용.
 - 체크리스트의 모든 행(미니스텝 2개 + 원본 할 일)은 텍스트 길이와 무관하게 항상 세로 중앙 정렬(`items-center`)을 쓴다. 2줄로 넘어가는 경우는 실사용상 드물다고 보고 상단 고정 예외를 두지 않음 — 텍스트가 2줄이 되면 체크 컨트롤도 두 줄 블록 중앙으로 함께 내려간다.
 
 *펼침 카드 (기본)*
-- 보더 1px `border/default`, 라운드 `radius/16`(카드 공통 라운드 예외 — 위 참조).
+- 보더 1px `color/border/default`, 라운드 `radius/16`(카드 공통 라운드 예외 — 위 참조).
 - 그림자 유지 — 카드 공통 규칙 `0 1px 3px rgba(25, 31, 40, 0.04)` 하나만.
-- 호버(웹): 1px `border/strong`, 리프트 없음 (카드 공통 규칙과 동일).
+- 호버(웹): 1px `color/border/strong`, 리프트 없음 (카드 공통 규칙과 동일).
 
 *완료 축소 카드*
-- 배경 `background/tint`, 보더 없음, 그림자 없음 — 펼침 카드보다 시각적으로 가라앉게. 라운드는 `radius/16` 동일(카드 공통 라운드 예외).
-- 할일명 `text/muted`, 진행 도트(●●●)는 `brand/primary` 유지.
+- 배경 `color/surface/primary-subtle`, 보더 없음, 그림자 없음 — 펼침 카드보다 시각적으로 가라앉게. 라운드는 `radius/16` 동일(카드 공통 라운드 예외).
+- 할일명 `color/text/subtle`, 진행 도트(●●●)는 `color/action/primary` 유지.
 - 탭 피드백: `scale(0.98)`, 96ms ease-out (깊이·인터랙션 공통 규칙).
 
 *체크 컨트롤 (행 오른쪽)*
 - 원형, 시각 지름 24px, 탭 타겟은 `spacing/32`(32px) 토큰.
   - 원래 44×44(WCAG 접근성 권장 최소 탭 타겟)였으나, 44가 스페이싱 토큰이 아니라 카드 상하 여백을 시각적으로 부풀리는 원인이 돼서 `spacing/32`로 축소함 — 접근성 권장치보다는 작지만, 토큰 일관성을 우선함.
-- 미체크: 1.5px `border/strong` 링, 배경 투명.
-- 체크: `brand/primary` 채움 + `text/on-brand` 체크마크.
+- 미체크: 1.5px `color/border/strong` 링, 배경 투명.
+- 체크: `color/action/primary` 채움 + `color/text/on-primary` 체크마크.
 - 원본 할 일 항목도 동일 스타일 (시간 표기만 없음).
 - **정렬 보정**: 탭 타겟(32px)이 시각 원(24px)보다 커서, 별도 보정 없이는 시각 원이 반대쪽(텍스트 기준) 여백보다 안쪽에 위치한다. `spacing/4`만큼 안쪽으로 당겨 보정 — (32−24)/2=4로 **잔차 없이 정확히 일치**한다 (이전 44px 탭 타겟 때는 8px 보정에 2px 잔차가 있었음).
 
 *내부 항목 행*
 - 구분선 없음 (여백으로만 구분). 항목 간 세로 간격은 `spacing/4`.
-- 스텝 문구 `text/secondary` 17px Regular, 시간 표기 `text/dim` 14px + tabular-nums.
-- 체크된 항목의 문구는 취소선 없이 `text/dim`으로 색만 전환 (기존 구현 방식 유지).
+- 스텝 문구 `color/text/default` 17px Regular, 시간 표기 `color/text/subtler` 14px + tabular-nums.
+- 체크된 항목의 문구는 취소선 없이 `color/text/subtler`으로 색만 전환 (기존 구현 방식 유지).
 - 행 높이는 고정값이 아니라 내용 기반 가변이다 (고정 높이는 헤더 행에만 적용, 현재 `spacing/32`).
 
 **인풋**
@@ -121,15 +121,15 @@
 - 숫자 인풋(목표 개수, 날짜 등)은 오른쪽 정렬 + 고정폭 숫자 사용.
 
 **토스트**
-- 다크 서피스 `background/inverse` 채움, 텍스트 `text/on-inverse`, 하단 고정, 콘텐츠 폭 전체를 채우는 넓은 가로폭.
+- 다크 서피스 `color/surface/inverse` 채움, 텍스트 `color/text/on-inverse`, 하단 고정, 콘텐츠 폭 전체를 채우는 넓은 가로폭.
 - 패딩은 좌우·상하 동일하게 `spacing/20`.
 - 그림자는 모달·바텀시트 공통 규칙 `0 8px 24px rgba(25, 31, 40, 0.08)`.
 - 라운드 `radius/12` (일반 컴포넌트 공통 규칙, 예외 없음).
 
 **생애 첫 완수 별점 팝업 (바텀 시트)**
-- 별 5개: 시각 크기 40px, 탭 타겟은 `spacing/48`(48px). 채움 `brand/primary`, 미채움 `border/strong`.
+- 별 5개: 시각 크기 40px, 탭 타겟은 `spacing/48`(48px). 채움 `color/action/primary`, 미채움 `color/border/strong`.
   - **탭 타겟 48 사유**: 팝업의 핵심 인터랙션이라 넉넉한 탭 영역을 우선한다. 카드 체크 컨트롤(`spacing/32`)보다 크게 잡되, 44px(비토큰) 대신 토큰 스케일 안의 `spacing/48`을 쓴다.
-- 별 선택 시 별 아래에 점수별 라벨을 노출한다: ★1 "잘 모르겠어요" / ★2 "조금 아쉬워요" / ★3 "나쁘지 않아요" / ★4 "약간 도움됐어요" / ★5 "많이 도움됐어요!". 라벨은 `type/size/15` + `text/secondary`, 실패·부정 어휘 없음(라이팅 톤 준수).
+- 별 선택 시 별 아래에 점수별 라벨을 노출한다: ★1 "잘 모르겠어요" / ★2 "조금 아쉬워요" / ★3 "나쁘지 않아요" / ★4 "약간 도움됐어요" / ★5 "많이 도움됐어요!". 라벨은 `typography/size/15` + `color/text/default`, 실패·부정 어휘 없음(라이팅 톤 준수).
 - 라벨 영역은 선택 전에도 고정 높이 `spacing/24`로 자리를 확보해 선택 시 레이아웃이 흔들리지 않게 한다.
 - 세로 여백(토큰): 질문 문구→별 영역 `spacing/24`, 별→라벨 `spacing/8`, 별 영역(별+라벨)→[알려주기] 버튼 `spacing/32`.
 
@@ -157,17 +157,17 @@
 로딩 연출은 **피드백 크기로 두 상황을 구분**한다 — 신규 할일 등록(큰 피드백)은 캐릭터 전체가 움직이고, 재생성(작은 피드백)은 해당 카드 안 인라인 로더만 움직인다.
 
 - **마스코트 점프 (신규 등록 전용, 큰 피드백)**: 미니스텝 생성 중 마스코트 캐릭터가 리듬감 있게 점프하는 loop 애니메이션. 최고점 `translateY(-12px)`(`spacing/12` 값과 정렬), 한 사이클 700ms, `ease-in-out`, `infinite`. 생성 완료 시 정지하고 말풍선은 순간 반응 ①로 전환. **재생성에는 쓰지 않는다**(캐릭터 점프는 신규 등록에만).
-- **인라인 재생성 로더 (재생성 전용, 작은 피드백)**: 카드 메뉴 [할일 다시 쪼개기] 또는 수정 후 [다시 쪼개기] 실행 시, 해당 카드의 체크리스트 자리에 표시. 진행 도트(ProgressDots)와 같은 6px `brand/primary` 원 3개가 순차 펄스(opacity 0.3↔1, 900ms `ease-in-out` `infinite`, 원마다 스태거 지연) + 문구 "쪼개는 중이에요". 완료 시 로더가 사라지고 새 미니스텝을 표시한다.
+- **인라인 재생성 로더 (재생성 전용, 작은 피드백)**: 카드 메뉴 [할일 다시 쪼개기] 또는 수정 후 [다시 쪼개기] 실행 시, 해당 카드의 체크리스트 자리에 표시. 진행 도트(ProgressDots)와 같은 6px `color/action/primary` 원 3개가 순차 펄스(opacity 0.3↔1, 900ms `ease-in-out` `infinite`, 원마다 스태거 지연) + 문구 "쪼개는 중이에요". 완료 시 로더가 사라지고 새 미니스텝을 표시한다.
 - 두 연출 모두, 생성이 순식간에 끝나도 연출이 인지되도록 **최소 노출 시간 700ms**를 보장한다(생성 결과 내용에는 영향을 주지 않고 성공 노출 시점만 지연).
 
 ### 7-2. 온보딩 '쪼개기 시연' 모션
 
 온보딩 화면의 상단(서비스명+설명)과 핵심 포인트 사이에 배치되는 시연 애니메이션. **무한 루프**로 반복 재생한다(최종 상태 유지 → 페이드아웃 → 재시작).
 
-- **시퀀스**: ① 흰 카드 1장이 영역 세로 중앙에서 scale-y 확장으로 등장(ease-out 400ms, 좌 할일 텍스트 + 우 주요 버튼) → ② 600ms 대기 후 버튼 자동 눌림(`brand/pressed` 전환 + scale 0.98, 96ms)과 함께 버튼 우상단에서 조각 파티클 2개(진한 삼각형 `brand/primary`, 옅은 비정형 사각형 `brand/soft`+얇은 `brand/primary` 외곽선)가 퍼지며 페이드아웃 → ③ 버튼 페이드아웃, 카드엔 텍스트만 남음 → ④ 1차 분열: 스텝2(착수) 카드가 원본 바로 위로 먼저 등장(원본은 아래로 밀림) → 2차 분열: 스텝1(진입) 카드가 맨 위로 등장, 아래 두 장이 함께 한 칸 더 밀려 내려감(각 350ms, `translateY`만 사용) → ⑤ 순차 체크 후 최종 유지 → 페이드아웃 → 재생(무한 루프).
+- **시퀀스**: ① 흰 카드 1장이 영역 세로 중앙에서 scale-y 확장으로 등장(ease-out 400ms, 좌 할일 텍스트 + 우 주요 버튼) → ② 600ms 대기 후 버튼 자동 눌림(`color/action/primary-pressed` 전환 + scale 0.98, 96ms)과 함께 버튼 우상단에서 조각 파티클 2개(진한 삼각형 `color/action/primary`, 옅은 비정형 사각형 `color/surface/primary-subtle`+얇은 `color/action/primary` 외곽선)가 퍼지며 페이드아웃 → ③ 버튼 페이드아웃, 카드엔 텍스트만 남음 → ④ 1차 분열: 스텝2(착수) 카드가 원본 바로 위로 먼저 등장(원본은 아래로 밀림) → 2차 분열: 스텝1(진입) 카드가 맨 위로 등장, 아래 두 장이 함께 한 칸 더 밀려 내려감(각 350ms, `translateY`만 사용) → ⑤ 순차 체크 후 최종 유지 → 페이드아웃 → 재생(무한 루프).
 - **최종 배치(위→아래)**: 스텝1(진입) / 스텝2(착수) / 원본 — 실제 체크리스트 순서와 동일. **3장 전부 체크된 상태**로 유지.
-- 각 카드 오른쪽에 실제 TodoCard 체크 컨트롤과 같은 스타일의 미니어처 체크(원형, 미체크 `border/strong` 링, 체크 시 `brand/primary` 채움 + 체크마크, scale-in 팝 180ms)를 두고, 분열 완료 500ms 후 위→아래 순서로 순차 체크(스텝1→스텝2 300ms, 스텝2→원본은 400ms로 살짝 벌려 마지막 강조)한다.
-- **파티클 색 근거**: 옅은 조각은 `orange/100`이 아니라 기존 `brand/soft`를 쓴다 — orange/100은 예비 Primitive로 아직 semantic이 없고, 일회성 파티클을 위해 토큰을 늘리지 않는다. `brand/soft`는 흰 카드 배경과 대비가 약해 얇은 `brand/primary` 외곽선으로 형태를 보강했고, 두 조각은 비정형 사각형/삼각형으로 모양을 다르게 하고 스폰 위치를 분리해 겹치지 않게 한다.
+- 각 카드 오른쪽에 실제 TodoCard 체크 컨트롤과 같은 스타일의 미니어처 체크(원형, 미체크 `color/border/strong` 링, 체크 시 `color/action/primary` 채움 + 체크마크, scale-in 팝 180ms)를 두고, 분열 완료 500ms 후 위→아래 순서로 순차 체크(스텝1→스텝2 300ms, 스텝2→원본은 400ms로 살짝 벌려 마지막 강조)한다.
+- **파티클 색 근거**: 옅은 조각은 `color/primary/100`이 아니라 기존 `color/surface/primary-subtle`를 쓴다 — color/primary/100은 예비 Primitive로 아직 semantic이 없고, 일회성 파티클을 위해 토큰을 늘리지 않는다. `color/surface/primary-subtle`는 흰 카드 배경과 대비가 약해 얇은 `color/action/primary` 외곽선으로 형태를 보강했고, 두 조각은 비정형 사각형/삼각형으로 모양을 다르게 하고 스폰 위치를 분리해 겹치지 않게 한다.
 - **스타일**: 데모 카드 화이트 + `radius/16` + 카드 공통 그림자, 데모 버튼은 주요 버튼 공통 스펙 그대로. 신규 토큰 없음.
 - **레이아웃 안정**: 시연 영역 높이는 최종 3장 기준으로 고정 — 애니메이션 중 아래 콘텐츠가 밀리지 않는다. 카드 이동은 `translateY`만 사용해 레이아웃 리플로우가 없다.
 - **접근성**: `prefers-reduced-motion: reduce`에서는 루프 없이 최종 상태(3장 전부 체크)만 정적으로 표시한다.
@@ -215,26 +215,26 @@ Primitive는 색 자체의 이름과 헥스값만 가지며, Semantic은 용도 
 
 | 램프 | 변수명 | 값 | 비고 |
 |---|---|---|---|
-| orange | `orange/50` | #FEF2E0 | 틴트 |
-| orange | `orange/100` | #FFE4BD | 예비 (호버 틴트 등) |
-| orange | `orange/500` | #FF9E00 | 브랜드 기준색 |
-| orange | `orange/600` | #E68E00 | 호버 |
-| orange | `orange/700` | #B87100 | 눌림 |
-| gray | `gray/0` | #FFFFFF | 화이트 |
-| gray | `gray/50` | #F9FAFB | |
-| gray | `gray/100` | #F2F4F6 | |
-| gray | `gray/200` | #E5E8EB | |
-| gray | `gray/300` | #D1D6DB | |
-| gray | `gray/500` | #8B95A1 | |
-| gray | `gray/600` | #6B7684 | |
-| gray | `gray/800` | #333D4B | |
-| gray | `gray/900` | #191F28 | 잉크 |
-| green | `green/50` | #E6FAE7 | 예비 (완료 배경 등) |
-| green | `green/500` | #00C807 | 성공 기준색 |
-| red | `red/50` | #FEECEE | 예비 (경고 배경 등) |
-| red | `red/500` | #F04452 | 경고·삭제 기준색 |
-| blue | `blue/50` | #EAF3FE | 예비 (안내 배경 등) |
-| blue | `blue/500` | #3182F6 | 정보 기준색 |
+| primary | `color/primary/50` | #FEF2E0 | 틴트 |
+| primary | `color/primary/100` | #FFE4BD | 예비 (호버 틴트 등) |
+| primary | `color/primary/500` | #FF9E00 | 브랜드 기준색 |
+| primary | `color/primary/600` | #E68E00 | 호버 |
+| primary | `color/primary/700` | #B87100 | 눌림 |
+| gray | `color/gray/0` | #FFFFFF | 화이트 |
+| gray | `color/gray/50` | #F9FAFB | |
+| gray | `color/gray/100` | #F2F4F6 | |
+| gray | `color/gray/200` | #E5E8EB | |
+| gray | `color/gray/300` | #D1D6DB | |
+| gray | `color/gray/500` | #8B95A1 | |
+| gray | `color/gray/600` | #6B7684 | |
+| gray | `color/gray/800` | #333D4B | |
+| gray | `color/gray/900` | #191F28 | 잉크 |
+| success | `color/success/50` | #E6FAE7 | 예비 (완료 배경 등) |
+| success | `color/success/500` | #00C807 | 성공 기준색 |
+| danger | `color/danger/50` | #FEECEE | 예비 (경고 배경 등) |
+| danger | `color/danger/500` | #F04452 | 경고·삭제 기준색 |
+| information | `color/information/50` | #EAF3FE | 예비 (안내 배경 등) |
+| information | `color/information/500` | #3182F6 | 정보 기준색 |
 
 "예비" 스탑은 아직 semantic에서 참조하지 않는 확장용 값. 사용 시점에 semantic 변수를 추가해 연결한다.
 
@@ -242,27 +242,31 @@ Primitive는 색 자체의 이름과 헥스값만 가지며, Semantic은 용도 
 
 | 그룹 | 변수명 | 참조 (Primitive) | 용도 |
 |---|---|---|---|
-| border | `border/default` | `gray/200` | 기본 헤어라인, 카드 보더 |
-| border | `border/strong` | `gray/300` | 호버, 강조 구분선 |
-| text | `text/primary` | `gray/900` | 제목, 잉크 |
-| text | `text/secondary` | `gray/800` | 본문 |
-| text | `text/muted` | `gray/600` | 보조 텍스트 |
-| text | `text/dim` | `gray/500` | 힌트, 캡션 |
-| text | `text/on-brand` | `gray/0` | 오렌지 버튼 위 텍스트 |
-| text | `text/on-inverse` | `gray/0` | 다크 서피스(토스트) 위 텍스트 |
-| background | `background/default` | `gray/0` | 캔버스 |
-| background | `background/alt` | `gray/50` | 보조 배경 |
-| background | `background/surface` | `gray/100` | 인풋, 회색 리프트 |
-| background | `background/tint` | `orange/50` | 콜아웃, 세컨더리 버튼 |
-| background | `background/inverse` | `gray/900` | 토스트 등 강조 다크 서피스 |
-| brand | `brand/primary` | `orange/500` | 메인 액션, 액센트 |
-| brand | `brand/hover` | `orange/600` | 호버 |
-| brand | `brand/pressed` | `orange/700` | 눌림, 틴트 위 텍스트 |
-| brand | `brand/soft` | `orange/50` | 틴트 (background/tint와 동일 참조) |
-| status | `status/success` | `green/500` | 성공, 완료 |
-| status | `status/warning` | `red/500` | 경고, 주의 |
-| status | `status/danger` | `red/500` | 삭제, 실패 |
-| status | `status/info` | `blue/500` | 정보, 안내 |
+| border | `color/border/default` | `color/gray/200` | 기본 헤어라인, 카드 보더 |
+| border | `color/border/strong` | `color/gray/300` | 호버, 강조 구분선 |
+| text | `color/text/bold` | `color/gray/900` | 제목, 잉크 |
+| text | `color/text/default` | `color/gray/800` | 본문 |
+| text | `color/text/subtle` | `color/gray/600` | 보조 텍스트 |
+| text | `color/text/subtler` | `color/gray/500` | 힌트, 캡션 |
+| text | `color/text/on-primary` | `color/gray/0` | 오렌지 버튼 위 텍스트 |
+| text | `color/text/on-inverse` | `color/gray/0` | 다크 서피스(토스트) 위 텍스트 |
+| background | `color/background/default` | `color/gray/0` | 캔버스 |
+| background | `color/background/subtle` | `color/gray/50` | 보조 배경 |
+| surface | `color/surface/default` | `color/gray/100` | 인풋, 회색 리프트 |
+| surface | `color/surface/primary-subtle` | `color/primary/50` | 콜아웃, 세컨더리 버튼 |
+| surface | `color/surface/inverse` | `color/gray/900` | 토스트 등 강조 다크 서피스 |
+| action | `color/action/primary` | `color/primary/500` | 메인 액션, 액센트 |
+| action | `color/action/primary-hover` | `color/primary/600` | 호버 |
+| action | `color/action/primary-pressed` | `color/primary/700` | 눌림, 틴트 위 텍스트 |
+| status | `color/status/success` | `color/success/500` | 성공, 완료 |
+| status | `color/status/warning` | `color/danger/500` | 경고, 주의 |
+| status | `color/status/danger` | `color/danger/500` | 삭제, 실패 |
+| status | `color/status/information` | `color/information/500` | 정보, 안내 |
+
+**이름 규칙 (KRDS 네이밍 원칙 참고, 색상값은 기존 유지)**
+- 모두 소문자, 줄임말 금지(`bg` ❌ → `background` ✅). 색 이름(orange, red) 대신 역할 이름(primary, danger)을 쓴다. gray는 그대로 쓴다.
+- 순서는 `color/분류/변형(-상태)`. 피그마는 `/`로 묶고 코드는 `-`로 잇는다 (`color/text/bold` ↔ `--color-text-bold`). 코드의 Primitive는 `--primary-500`처럼 `color`를 생략한다.
+- 텍스트 강도: `bold` > `default` > `subtle` > `subtler`. `primary`는 브랜드 오렌지 계열에만 쓴다.
 
 Spacing·Radius·Typography는 값 자체가 이름인 원시값 네이밍이라 단일 계층으로 유지한다.
 
@@ -291,21 +295,21 @@ Spacing·Radius·Typography는 값 자체가 이름인 원시값 네이밍이라
 
 | 그룹 | 변수명 | 값 | 용도 |
 |---|---|---|---|
-| size | `type/size/12` | 12 | 캡션 |
-| size | `type/size/14` | 14 | 보조 텍스트 |
-| size | `type/size/15` | 15 | UI 레이블 |
-| size | `type/size/17` | 17 | 본문 |
-| size | `type/size/20` | 20 | 소제목 |
-| size | `type/size/24` | 24 | 섹션 제목 |
-| size | `type/size/32` | 32 | 페이지 제목 |
-| size | `type/size/40` | 40 | 디스플레이 |
-| size | `type/size/50` | 50 | 히어로 (모바일) |
-| size | `type/size/66` | 66 | 히어로 (데스크톱) |
-| line-height | `type/line-height/body` | 1.5 | 본문·UI |
-| line-height | `type/line-height/heading` | 1.4 | 헤드라인 |
-| letter-spacing | `type/letter-spacing/default` | −1% | 전체 텍스트 통일 |
+| size | `typography/size/12` | 12 | 캡션 |
+| size | `typography/size/14` | 14 | 보조 텍스트 |
+| size | `typography/size/15` | 15 | UI 레이블 |
+| size | `typography/size/17` | 17 | 본문 |
+| size | `typography/size/20` | 20 | 소제목 |
+| size | `typography/size/24` | 24 | 섹션 제목 |
+| size | `typography/size/32` | 32 | 페이지 제목 |
+| size | `typography/size/40` | 40 | 디스플레이 |
+| size | `typography/size/50` | 50 | 히어로 (모바일) |
+| size | `typography/size/66` | 66 | 히어로 (데스크톱) |
+| line-height | `typography/line-height/body` | 1.5 | 본문·UI |
+| line-height | `typography/line-height/heading` | 1.4 | 헤드라인 |
+| letter-spacing | `typography/letter-spacing/default` | −1% | 전체 텍스트 통일 |
 
-> **예외 — 입력 인포 툴팁**: 좁은 팝오버 안에서 2줄 문구의 밀도를 낮추기 위해 `type/line-height/heading`(1.4)을 본문 텍스트(12px)에 재사용. 새 값을 만들지 않고 기존 헤드라인 행간 토큰을 그대로 참조하는 방식(`var(--line-height-heading)`)이며, 다른 본문·UI 텍스트는 1.5 유지.
+> **예외 — 입력 인포 툴팁**: 좁은 팝오버 안에서 2줄 문구의 밀도를 낮추기 위해 `typography/line-height/heading`(1.4)을 본문 텍스트(12px)에 재사용. 새 값을 만들지 않고 기존 헤드라인 행간 토큰을 그대로 참조하는 방식(`var(--line-height-heading)`)이며, 다른 본문·UI 텍스트는 1.5 유지.
 
 ### Text Styles
 

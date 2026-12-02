@@ -21,7 +21,7 @@ export default function EncouragementCard({ card, onClose }) {
         style={{ background: 'rgba(0,0,0,0.6)' }}
       />
       <div
-        className="relative flex w-full max-w-[344px] flex-col items-center overflow-hidden rounded-24 border-[3px] border-bg-default"
+        className="relative flex w-full max-w-[344px] flex-col items-center overflow-hidden rounded-24 border-[3px] border-background-default"
         style={{
           // 피그마 "응원카드" 배경 그라데이션 그대로(135.76deg, 보라→하늘→민트 파스텔) — 문서화된 예외
           background:
@@ -32,7 +32,7 @@ export default function EncouragementCard({ card, onClose }) {
           type="button"
           aria-label="닫기"
           onClick={onClose}
-          className="absolute right-20px top-20px flex h-24px w-24px items-center justify-center text-text-dim"
+          className="absolute right-20px top-20px flex h-24px w-24px items-center justify-center text-text-subtler"
         >
           <CloseIcon size={16} />
         </button>
@@ -40,9 +40,9 @@ export default function EncouragementCard({ card, onClose }) {
         <div className="flex flex-col items-center gap-20px px-24px pb-32px pt-32px">
           <div
             className="rounded-full px-12px py-8px"
-            style={{ background: 'var(--color-bg-inverse)' }}
+            style={{ background: 'var(--color-surface-inverse)' }}
           >
-            <span className="text-15 font-semibold text-brand-primary">{card.name}의 응원카드</span>
+            <span className="text-15 font-semibold text-action-primary">{card.name}의 응원카드</span>
           </div>
 
           <Image
@@ -55,7 +55,7 @@ export default function EncouragementCard({ card, onClose }) {
           />
 
           {/* 명언에 \n이 있으면(피그마 원본의 수동 줄바꿈 지점) 그 자리에서만 줄바꿈 — 없으면 자동 줄바꿈 */}
-          <p className="whitespace-pre-line text-24 font-bold leading-[1.4] text-text-primary text-center">{card.quote}</p>
+          <p className="whitespace-pre-line text-24 font-bold leading-[1.4] text-text-bold text-center">{card.quote}</p>
         </div>
       </div>
     </div>

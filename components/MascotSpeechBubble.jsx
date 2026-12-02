@@ -3,12 +3,12 @@
 
 export default function MascotSpeechBubble({ message }) {
   return (
-    <div className="relative rounded-12 bg-bg-surface px-12px py-8px">
-      <span className="text-14 font-normal text-text-secondary">{message}</span>
+    <div className="relative rounded-12 bg-surface-default px-12px py-8px">
+      <span className="text-14 font-normal text-text-default">{message}</span>
       {/* 말풍선 꼬리 — 아래(마스코트 머리) 쪽을 향함 */}
       <span
         aria-hidden
-        className="absolute bottom-0 left-1/2 h-8px w-8px -translate-x-1/2 translate-y-1/2 rotate-45 bg-bg-surface"
+        className="absolute bottom-0 left-1/2 h-8px w-8px -translate-x-1/2 translate-y-1/2 rotate-45 bg-surface-default"
       />
     </div>
   );

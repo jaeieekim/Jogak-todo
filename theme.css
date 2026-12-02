@@ -9,12 +9,12 @@
   /* ============================================
      1계층 — Primitive
      ============================================ */
-  /* Orange */
-  --orange-50: #FEF2E0;
-  --orange-100: #FFE4BD;
-  --orange-500: #FF9E00;
-  --orange-600: #E68E00;
-  --orange-700: #B87100;
+  /* Primary (오렌지) */
+  --primary-50: #FEF2E0;
+  --primary-100: #FFE4BD;
+  --primary-500: #FF9E00;
+  --primary-600: #E68E00;
+  --primary-700: #B87100;
 
   /* Gray */
   --gray-0: #FFFFFF;
@@ -27,17 +27,17 @@
   --gray-800: #333D4B;
   --gray-900: #191F28;
 
-  /* Green */
-  --green-50: #E6FAE7;
-  --green-500: #00C807;
+  /* Success (초록) */
+  --success-50: #E6FAE7;
+  --success-500: #00C807;
 
-  /* Red */
-  --red-50: #FEECEE;
-  --red-500: #F04452;
+  /* Danger (빨강) */
+  --danger-50: #FEECEE;
+  --danger-500: #F04452;
 
-  /* Blue */
-  --blue-50: #EAF3FE;
-  --blue-500: #3182F6;
+  /* Information (파랑) */
+  --information-50: #EAF3FE;
+  --information-500: #3182F6;
 
   /* ============================================
      2계층 — Semantic (컴포넌트는 이 변수만 사용)
@@ -45,28 +45,27 @@
   --color-border-default: var(--gray-200);
   --color-border-strong: var(--gray-300);
 
-  --color-text-primary: var(--gray-900);
-  --color-text-secondary: var(--gray-800);
-  --color-text-muted: var(--gray-600);
-  --color-text-dim: var(--gray-500);
-  --color-text-on-brand: var(--gray-0);
+  --color-text-bold: var(--gray-900);
+  --color-text-default: var(--gray-800);
+  --color-text-subtle: var(--gray-600);
+  --color-text-subtler: var(--gray-500);
+  --color-text-on-primary: var(--gray-0);
   --color-text-on-inverse: var(--gray-0);
 
-  --color-bg-default: var(--gray-0);
-  --color-bg-alt: var(--gray-50);
-  --color-bg-surface: var(--gray-100);
-  --color-bg-tint: var(--orange-50);
-  --color-bg-inverse: var(--gray-900);
+  --color-background-default: var(--gray-0);
+  --color-background-subtle: var(--gray-50);
+  --color-surface-default: var(--gray-100);
+  --color-surface-primary-subtle: var(--primary-50);
+  --color-surface-inverse: var(--gray-900);
 
-  --color-brand-primary: var(--orange-500);
-  --color-brand-hover: var(--orange-600);
-  --color-brand-pressed: var(--orange-700);
-  --color-brand-soft: var(--orange-50);
+  --color-action-primary: var(--primary-500);
+  --color-action-primary-hover: var(--primary-600);
+  --color-action-primary-pressed: var(--primary-700);
 
-  --color-status-success: var(--green-500);
-  --color-status-warning: var(--red-500);
-  --color-status-danger: var(--red-500);
-  --color-status-info: var(--blue-500);
+  --color-status-success: var(--success-500);
+  --color-status-warning: var(--danger-500);
+  --color-status-danger: var(--danger-500);
+  --color-status-information: var(--information-500);
 
   /* ============================================
      Spacing (4px 베이스, 8종)

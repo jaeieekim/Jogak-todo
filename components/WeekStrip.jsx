@@ -20,16 +20,16 @@ export default function WeekStrip({
           type="button"
           aria-label="이전 주"
           onClick={onPrevWeek}
-          className="flex h-32px w-32px items-center justify-center rounded-8 text-text-muted transition duration-[96ms] ease-out active:scale-[0.98]"
+          className="flex h-32px w-32px items-center justify-center rounded-8 text-text-subtle transition duration-[96ms] ease-out active:scale-[0.98]"
         >
           <ChevronLeftIcon />
         </button>
-        <span className="text-15 font-medium tabular-nums text-text-primary">{headerLabel}</span>
+        <span className="text-15 font-medium tabular-nums text-text-bold">{headerLabel}</span>
         <button
           type="button"
           aria-label="다음 주"
           onClick={onNextWeek}
-          className="flex h-32px w-32px items-center justify-center rounded-8 text-text-muted transition duration-[96ms] ease-out active:scale-[0.98]"
+          className="flex h-32px w-32px items-center justify-center rounded-8 text-text-subtle transition duration-[96ms] ease-out active:scale-[0.98]"
         >
           <ChevronRightIcon />
         </button>
@@ -46,14 +46,14 @@ export default function WeekStrip({
               onClick={() => onSelectDate(key)}
               className="flex flex-col items-center gap-4px"
             >
-              <span className="text-12 font-normal text-text-muted">{DAY_LABELS[d.dayOfWeek]}</span>
+              <span className="text-12 font-normal text-text-subtle">{DAY_LABELS[d.dayOfWeek]}</span>
               <span
                 className={`flex h-32px w-32px items-center justify-center rounded-full text-15 font-medium tabular-nums transition duration-[96ms] ease-out active:scale-[0.98] ${
                   isSelected
-                    ? 'bg-brand-primary text-text-on-brand'
+                    ? 'bg-action-primary text-text-on-primary'
                     : isToday
-                      ? 'text-brand-primary'
-                      : 'text-text-secondary'
+                      ? 'text-action-primary'
+                      : 'text-text-default'
                 }`}
               >
                 {d.dayOfMonth}

@@ -22,7 +22,7 @@ import { markVaultOnboardingSeen } from '../../lib/storage';
 // height도 고정값으로 못 박아서(폰트가 뭐든) 버튼 크기 자체가 흔들리지 않게 한다.
 const CTA_BUTTON_CLASS =
   'flex w-full items-center justify-center whitespace-nowrap rounded-16 text-center text-20 font-medium transition-transform active:scale-[0.98]';
-const CTA_BUTTON_STYLE = { background: 'var(--color-brand-primary)', color: 'var(--color-text-on-brand)', height: 68 };
+const CTA_BUTTON_STYLE = { background: 'var(--color-action-primary)', color: 'var(--color-text-on-primary)', height: 68 };
 
 export default function VaultOnboarding({ onDone }) {
   const router = useRouter();

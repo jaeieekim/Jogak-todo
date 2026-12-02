@@ -15,7 +15,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ko">
-      <body className="bg-bg-default text-text-primary">{children}</body>
+      <body className="bg-background-default text-text-bold">{children}</body>
     </html>
   );
 }

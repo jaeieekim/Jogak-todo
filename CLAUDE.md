@@ -22,20 +22,20 @@
 > 피그마에서 먼저 바꾸고 코드에 반영하는 역방향 작업 금지. 반드시 md가 먼저다.
 
 **2계층 토큰 구조 (Primitive → Semantic):**
-- theme.css는 Primitive 변수(`--orange-500`, `--gray-900` 등)를 먼저 정의하고, Semantic 변수는 이를 참조한다.
-- 컴포넌트 코드에서는 **Semantic 변수만 사용**한다. Primitive 변수 직접 사용 금지 (`var(--orange-500)` ❌ → `var(--color-brand-primary)` ✅).
+- theme.css는 Primitive 변수(`--primary-500`, `--gray-900` 등)를 먼저 정의하고, Semantic 변수는 이를 참조한다.
+- 컴포넌트 코드에서는 **Semantic 변수만 사용**한다. Primitive 변수 직접 사용 금지 (`var(--primary-500)` ❌ → `var(--color-action-primary)` ✅).
 - Primitive 램프 전체 표는 `playful-todolist-ko.md` 섹션 11 참조.
 
 ```css
 /* theme.css 구조 예시 */
 :root {
   /* 1계층: Primitive */
-  --orange-500: #FF9E00;
+  --primary-500: #FF9E00;
   --gray-900: #191F28;
 
   /* 2계층: Semantic (컴포넌트가 쓰는 것) */
-  --color-brand-primary: var(--orange-500);
-  --color-text-primary: var(--gray-900);
+  --color-action-primary: var(--primary-500);
+  --color-text-bold: var(--gray-900);
 }
 ```
 
@@ -49,29 +49,29 @@
 |----------|----------------|------|-----|
 | `--color-border-default` | `border-border` | 기본 헤어라인, 카드 보더 | #E5E8EB |
 | `--color-border-strong` | `border-border-strong` | 호버, 강조 구분선 | #D1D6DB |
-| `--color-text-primary` | `text-text-primary` | 제목, 잉크 | #191F28 |
-| `--color-text-secondary` | `text-text-secondary` | 본문 | #333D4B |
-| `--color-text-muted` | `text-text-muted` | 보조 텍스트 | #6B7684 |
-| `--color-text-dim` | `text-text-dim` | 힌트, 캡션, 플레이스홀더 | #8B95A1 |
-| `--color-text-on-brand` | `text-text-on-brand` | 오렌지 버튼 위 텍스트 | #FFFFFF |
+| `--color-text-bold` | `text-text-bold` | 제목, 잉크 | #191F28 |
+| `--color-text-default` | `text-text-default` | 본문 | #333D4B |
+| `--color-text-subtle` | `text-text-subtle` | 보조 텍스트 | #6B7684 |
+| `--color-text-subtler` | `text-text-subtler` | 힌트, 캡션, 플레이스홀더 | #8B95A1 |
+| `--color-text-on-primary` | `text-text-on-primary` | 오렌지 버튼 위 텍스트 | #FFFFFF |
 | `--color-text-on-inverse` | `text-text-on-inverse` | 다크 서피스(토스트) 위 텍스트 | #FFFFFF |
-| `--color-bg-default` | `bg-bg-default` | 캔버스 | #FFFFFF |
-| `--color-bg-alt` | `bg-bg-alt` | 보조 배경 | #F9FAFB |
-| `--color-bg-surface` | `bg-bg-surface` | 인풋 배경, 회색 리프트 | #F2F4F6 |
-| `--color-bg-tint` | `bg-bg-tint` | 콜아웃, 세컨더리 버튼 배경 | #FEF2E0 |
-| `--color-bg-inverse` | `bg-bg-inverse` | 토스트 등 강조 다크 서피스 | #191F28 |
-| `--color-brand-primary` | `bg-brand-primary` | 메인 액션, 액센트 | #FF9E00 |
-| `--color-brand-hover` | `bg-brand-hover` | 호버 | #E68E00 |
-| `--color-brand-pressed` | `bg-brand-pressed` | 눌림, 틴트 위 텍스트 | #B87100 |
+| `--color-background-default` | `bg-background-default` | 캔버스 | #FFFFFF |
+| `--color-background-subtle` | `bg-background-subtle` | 보조 배경 | #F9FAFB |
+| `--color-surface-default` | `bg-surface-default` | 인풋 배경, 회색 리프트 | #F2F4F6 |
+| `--color-surface-primary-subtle` | `bg-surface-primary-subtle` | 콜아웃, 세컨더리 버튼 배경 | #FEF2E0 |
+| `--color-surface-inverse` | `bg-surface-inverse` | 토스트 등 강조 다크 서피스 | #191F28 |
+| `--color-action-primary` | `bg-action-primary` | 메인 액션, 액센트 | #FF9E00 |
+| `--color-action-primary-hover` | `bg-action-primary-hover` | 호버 | #E68E00 |
+| `--color-action-primary-pressed` | `bg-action-primary-pressed` | 눌림, 틴트 위 텍스트 | #B87100 |
 | `--color-status-success` | `text-status-success` | 성공, 완료 체크 | #00C807 |
 | `--color-status-warning` | `text-status-warning` | 경고, 주의 | #F04452 |
 | `--color-status-danger` | `text-status-danger` | 삭제, 실패 | #F04452 |
-| `--color-status-info` | `text-status-info` | 정보, 안내 | #3182F6 |
+| `--color-status-information` | `text-status-information` | 정보, 안내 | #3182F6 |
 
 **핵심 규칙:**
 - 브랜드 컬러는 메인 오렌지 하나뿐. 두 번째 고채도 브랜드 컬러 도입 금지.
 - 상태 컬러는 상태 표현에만 사용. 장식용 재사용 금지.
-- 세컨더리 버튼 = `bg-tint` 배경 + `brand-pressed` 텍스트 (두 단계 오렌지가 시그니처 위계).
+- 세컨더리 버튼 = `surface-primary-subtle` 배경 + `action-primary-pressed` 텍스트 (두 단계 오렌지가 시그니처 위계).
 
 **코드 예시 — 올바른 사용 vs 금지:**
 ```jsx
@@ -82,10 +82,10 @@
 <div className="text-gray-900 bg-orange-500">
 
 // ✅ 올바른: CSS 변수 사용 (인라인)
-<div style={{ color: 'var(--color-text-primary)', background: 'var(--color-bg-surface)' }}>
+<div style={{ color: 'var(--color-text-bold)', background: 'var(--color-surface-default)' }}>
 
 // ✅ 올바른: Tailwind 커스텀 토큰
-<div className="text-text-primary bg-bg-surface">
+<div className="text-text-bold bg-surface-default">
 ```
 
 ---
@@ -124,7 +124,7 @@ theme.css에서 CDN으로 자동 로드됨.
 
 // ✅ 올바른: Tailwind 커스텀 토큰
 <h1 className="font-base font-bold text-32">오늘 할 일</h1>
-<p className="font-base font-normal text-17 text-text-secondary">할 일 내용</p>
+<p className="font-base font-normal text-17 text-text-default">할 일 내용</p>
 <span className="font-base font-medium text-15">탭 레이블</span>
 ```
 
@@ -202,12 +202,12 @@ theme.css에서 CDN으로 자동 로드됨.
 
 | UI 요소 | 핵심 스펙 |
 |----------|-----------|
-| 주요 버튼 | brand-primary 채움 + on-brand 텍스트, rounded-8, Medium/17, 패딩 14/20 |
-| 보조 버튼 | bg-tint 채움 + brand-pressed 텍스트, rounded-8 |
-| 할 일 카드 | 카드 하나당 외곽 테두리(`border-border`) 1개, `rounded-12`, 패딩 `px-24px py-20px`(좌우·상하 값 다름). 내부(헤더 행·스텝 행 사이)에 구분선 없음 — 여백만으로 구분. 헤더~체크리스트 간격 `pt-20px`, 체크리스트 항목 간 간격 `gap-4px`. 헤더 행은 높이 `spacing/32`(할일명+진행 도트+메뉴, 체크 기능 없음, 제목-도트 간격 `gap-24px`) — 내부 체크리스트 행에는 고정 높이 적용 안 함(가변). 체크리스트 각 항목은 체크를 오른쪽에 배치(시각 24px, 탭 타겟 `spacing/32`, `-mr-4px`로 시각 정렬 보정 — 잔차 없이 정확히 일치). 미완료 카드는 항상 펼쳐짐(접기 없음), 전체 완료(3/3) 카드는 자동 축소(`bg-bg-tint`, 보더·그림자 없음)되며 탭으로 재펼침 |
-| 진행 도트 | 원 3개(●●○), 지름 6px, 간격 `gap-4px`, `rounded-full`, 체크된 만큼 `brand-primary` 채움 나머지 `border-strong` 색 |
+| 주요 버튼 | action-primary 채움 + on-primary 텍스트, rounded-8, Medium/17, 패딩 14/20 |
+| 보조 버튼 | surface-primary-subtle 채움 + action-primary-pressed 텍스트, rounded-8 |
+| 할 일 카드 | 카드 하나당 외곽 테두리(`border-border`) 1개, `rounded-12`, 패딩 `px-24px py-20px`(좌우·상하 값 다름). 내부(헤더 행·스텝 행 사이)에 구분선 없음 — 여백만으로 구분. 헤더~체크리스트 간격 `pt-20px`, 체크리스트 항목 간 간격 `gap-4px`. 헤더 행은 높이 `spacing/32`(할일명+진행 도트+메뉴, 체크 기능 없음, 제목-도트 간격 `gap-24px`) — 내부 체크리스트 행에는 고정 높이 적용 안 함(가변). 체크리스트 각 항목은 체크를 오른쪽에 배치(시각 24px, 탭 타겟 `spacing/32`, `-mr-4px`로 시각 정렬 보정 — 잔차 없이 정확히 일치). 미완료 카드는 항상 펼쳐짐(접기 없음), 전체 완료(3/3) 카드는 자동 축소(`bg-surface-primary-subtle`, 보더·그림자 없음)되며 탭으로 재펼침 |
+| 진행 도트 | 원 3개(●●○), 지름 6px, 간격 `gap-4px`, `rounded-full`, 체크된 만큼 `action-primary` 채움 나머지 `border-strong` 색 |
 | 완료 체크 | 체크 시 status-success |
-| 입력창 | bg-surface, 보더 없음, 포커스 시 2px 브랜드 링, rounded-12 |
+| 입력창 | surface-default, 보더 없음, 포커스 시 2px 브랜드 링, rounded-12 |
 | 필터 탭 | Medium/15, 활성 = 브랜드 컬러 |
 | 바텀 시트 | rounded-16 상단만, 슬라이드업 |
 | 뱃지/카운트 | rounded-4 또는 rounded-full |
@@ -222,8 +222,8 @@ theme.css에서 CDN으로 자동 로드됨.
 
 | # | 금지 | 올바른 방법 | 예시 |
 |---|------|-------------|------|
-| 1 | 헥스 코드 직접 사용 | CSS 변수 사용 | `#FF9E00` → `var(--color-brand-primary)` |
-| 2 | Tailwind 기본 색상 | 커스텀 토큰 | `bg-orange-500` → `bg-brand-primary` |
+| 1 | 헥스 코드 직접 사용 | CSS 변수 사용 | `#FF9E00` → `var(--color-action-primary)` |
+| 2 | Tailwind 기본 색상 | 커스텀 토큰 | `bg-orange-500` → `bg-action-primary` |
 | 3 | Tailwind 기본 사이즈 | 커스텀 토큰 | `text-sm` → `text-14` |
 | 4 | 토큰에 없는 spacing | 토큰 값만 사용 | `10px` → `8px` 또는 `12px` |
 | 5 | 토큰에 없는 font-size | 토큰 값만 사용 | `16px` → `15px` 또는 `17px` |
@@ -232,7 +232,7 @@ theme.css에서 CDN으로 자동 로드됨.
 | 8 | 자간 임의 변경 | 전역 −1% 유지 | `tracking-wide` → 사용 안 함 |
 | 9 | 같은 UI를 화면마다 다르게 구현 | 공통 UI 스펙 표 준수 | 화면 A와 B의 버튼 스펙 불일치 금지 |
 | 10 | 토큰 1파일만 수정 | md 포함 4파일 동기화 | theme.css만 → md + theme.css + theme.js + tailwind.config.js |
-| 11 | Primitive 변수 직접 사용 | Semantic 변수만 사용 | `var(--orange-500)` → `var(--color-brand-primary)` |
+| 11 | Primitive 변수 직접 사용 | Semantic 변수만 사용 | `var(--primary-500)` → `var(--color-action-primary)` |
 
 ---
 
@@ -246,15 +246,15 @@ theme.css에서 CDN으로 자동 로드됨.
 
 ```markdown
 <!-- playful-todolist-ko.md — 원본에 먼저 추가 (섹션 11 Primitive 표 + Semantic 표) -->
-| yellow | `yellow/500` | #FFC800 | 대기 기준색 |
-| status | `status/pending` | `yellow/500` | 대기, 보류 |
+| pending | `color/pending/500` | #FFC800 | 대기 기준색 |
+| status | `color/status/pending` | `color/pending/500` | 대기, 보류 |
 ```
 
 ```css
 /* theme.css — Primitive 먼저, Semantic이 참조 */
 :root {
-  --yellow-500: #FFC800;                            /* ← 1계층 추가 */
-  --color-status-pending: var(--yellow-500);        /* ← 2계층 추가 */
+  --pending-500: #FFC800;                            /* ← 1계층 추가 */
+  --color-status-pending: var(--pending-500);        /* ← 2계층 추가 */
 }
 ```
 

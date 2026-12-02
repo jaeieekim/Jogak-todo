@@ -45,20 +45,20 @@ const DEMO_CHECK = { size: 18, icon: 10 };
 
 // 파티클 기준점: 버튼 우상단 모서리 (top/right 오프셋)
 const DEMO_PARTICLE_ORIGIN = { top: -4, right: -4 };
-// 진한 조각 brand/primary(삼각형), 옅은 조각 brand/soft(비정형 사각형) — orange/100은 semantic 없음 (md 7-2 근거 참조)
+// 진한 조각 color/action/primary(삼각형), 옅은 조각 color/surface/primary-subtle(비정형 사각형) — color/primary/100은 semantic 없음 (md 7-2 근거 참조)
 // 총 2개. x/y = 스폰 시작 위치 오프셋(서로 겹치지 않게 분리), dx/dy = 퍼지는 이동량.
-// 옅은 조각은 brand/soft가 흰 카드 배경과 거의 대비가 없어 얇은 brand/primary 외곽선(strokeWidth)으로 형태를 살린다.
+// 옅은 조각은 color/surface/primary-subtle가 흰 카드 배경과 거의 대비가 없어 얇은 color/action/primary 외곽선(strokeWidth)으로 형태를 살린다.
 const DEMO_PARTICLES = [
-  { x: 0, y: 0, dx: 20, dy: -24, size: 12, color: 'var(--color-brand-primary)', shape: 'triangle' },
+  { x: 0, y: 0, dx: 20, dy: -24, size: 12, color: 'var(--color-action-primary)', shape: 'triangle' },
   {
     x: 16,
     y: 12,
     dx: 34,
     dy: -10,
     size: 9,
-    color: 'var(--color-brand-soft)',
+    color: 'var(--color-surface-primary-subtle)',
     shape: 'quad',
-    stroke: 'var(--color-brand-primary)',
+    stroke: 'var(--color-action-primary)',
     strokeWidth: 0.6,
   },
 ];
@@ -83,12 +83,12 @@ const DEMO_TEXT = {
 const DEMO_PHASES = ['idle', 'card', 'press', 'nobutton', 'split1', 'split2', 'check1', 'check2', 'check3'];
 const phaseAt = (phase, target) => DEMO_PHASES.indexOf(phase) >= DEMO_PHASES.indexOf(target);
 
-// 실제 TodoCard 체크 컨트롤 스타일의 미니어처 — 미체크 border/strong 링, 체크 brand/primary 채움 + 체크마크
+// 실제 TodoCard 체크 컨트롤 스타일의 미니어처 — 미체크 color/border/strong 링, 체크 color/action/primary 채움 + 체크마크
 function DemoCheck({ checked }) {
   return (
     <span
       className={`flex shrink-0 items-center justify-center rounded-full border-[1.5px] transition duration-[96ms] ease-out ${
-        checked ? 'border-brand-primary bg-brand-primary' : 'border-border-strong bg-transparent'
+        checked ? 'border-action-primary bg-action-primary' : 'border-border-strong bg-transparent'
       }`}
       style={{ width: DEMO_CHECK.size, height: DEMO_CHECK.size }}
     >
@@ -98,7 +98,7 @@ function DemoCheck({ checked }) {
           height={DEMO_CHECK.icon}
           viewBox="0 0 24 24"
           fill="none"
-          className="animate-demo-check-pop text-text-on-brand"
+          className="animate-demo-check-pop text-text-on-primary"
           style={{ animationDuration: `${DEMO_TIMING.checkPop}ms` }}
         >
           <path
@@ -117,7 +117,7 @@ function DemoCheck({ checked }) {
 function DemoStepCard({ text, visible, y, checked }) {
   return (
     <div
-      className={`absolute inset-x-0 top-0 z-0 flex items-center justify-between gap-12px rounded-16 border border-border bg-bg-default px-20px shadow-[0_1px_3px_rgba(25,31,40,0.04)] transition-all ease-out ${
+      className={`absolute inset-x-0 top-0 z-0 flex items-center justify-between gap-12px rounded-16 border border-border bg-background-default px-20px shadow-[0_1px_3px_rgba(25,31,40,0.04)] transition-all ease-out ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
       style={{
@@ -128,7 +128,7 @@ function DemoStepCard({ text, visible, y, checked }) {
         transitionDuration: `${DEMO_TIMING.splitSlide}ms`,
       }}
     >
-      <span className="min-w-0 text-15 font-normal text-text-secondary">{text}</span>
+      <span className="min-w-0 text-15 font-normal text-text-default">{text}</span>
       <DemoCheck checked={checked} />
     </div>
   );
@@ -217,7 +217,7 @@ function SplitDemo() {
 
       {/* 원본 카드 — 영역 세로 중앙에서 scale-y 확장 등장, 분열마다 translateY로 아래로 밀림 */}
       <div
-        className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-12px rounded-16 border border-border bg-bg-default px-20px shadow-[0_1px_3px_rgba(25,31,40,0.04)] transition-transform ease-out`}
+        className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-12px rounded-16 border border-border bg-background-default px-20px shadow-[0_1px_3px_rgba(25,31,40,0.04)] transition-transform ease-out`}
         style={{
           height: origH,
           transform: `translateY(${origY}px) scaleY(${p('card') ? 1 : 0})`,
@@ -226,7 +226,7 @@ function SplitDemo() {
           transitionDuration: `${p('split1') ? DEMO_TIMING.splitSlide : DEMO_TIMING.cardIn}ms`,
         }}
       >
-        <span className="text-15 font-medium text-text-secondary">{DEMO_TEXT.original}</span>
+        <span className="text-15 font-medium text-text-default">{DEMO_TEXT.original}</span>
 
         {/* 원본 카드 체크 컨트롤 — 분열 시점부터 노출, check3에 마지막으로 체크 */}
         <span
@@ -244,8 +244,8 @@ function SplitDemo() {
           style={{ transitionDuration: `${DEMO_TIMING.buttonFade}ms` }}
         >
           <span
-            className={`inline-block rounded-8 px-20px py-[14px] text-17 font-medium text-text-on-brand transition duration-[96ms] ease-out ${
-              p('press') ? 'scale-[0.98] bg-brand-pressed' : 'bg-brand-primary'
+            className={`inline-block rounded-8 px-20px py-[14px] text-17 font-medium text-text-on-primary transition duration-[96ms] ease-out ${
+              p('press') ? 'scale-[0.98] bg-action-primary-pressed' : 'bg-action-primary'
             }`}
           >
             할일 등록
@@ -301,13 +301,13 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-bg-alt px-20px pt-32px pb-64px">
+    <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-background-subtle px-20px pt-32px pb-64px">
       {/* 상단 + 중단 — 버튼은 하단 고정이 아니라 콘텐츠 흐름을 따르고, 간격은 고정 토큰으로 관리 */}
       <div>
         {/* 상단: 서비스명 + 설명 (중앙정렬, 사이 spacing/12) */}
         <div className="flex flex-col items-center gap-12px text-center">
-          <h1 className="text-24 font-semibold text-text-primary">조각투두</h1>
-          <p className="text-17 font-normal text-text-secondary">
+          <h1 className="text-24 font-semibold text-text-bold">조각투두</h1>
+          <p className="text-17 font-normal text-text-default">
             할 일을 적으면 시작하기 쉽게 쪼개주는 투두리스트
           </p>
         </div>
@@ -323,7 +323,7 @@ export default function OnboardingPage() {
             <li key={p.title} className="flex items-center gap-12px">
               {/* 아이콘 배경 박스 — 페이지 배경(bg/alt)과 동일 색으로 눈에 안 띄게, 스트로크 없음 */}
               <div
-                className="flex shrink-0 items-center justify-center rounded-12 bg-bg-alt"
+                className="flex shrink-0 items-center justify-center rounded-12 bg-background-subtle"
                 style={{ width: p.boxSize ?? POINT_ICON_SIZE, height: p.boxSize ?? POINT_ICON_SIZE }}
               >
                 {p.icon ? (
@@ -348,8 +348,8 @@ export default function OnboardingPage() {
                 ) : null}
               </div>
               <div className="flex flex-col gap-4px">
-                <span className="text-17 font-medium text-text-primary">{p.title}</span>
-                <span className="text-15 font-normal text-text-secondary">{p.desc}</span>
+                <span className="text-17 font-medium text-text-bold">{p.title}</span>
+                <span className="text-15 font-normal text-text-default">{p.desc}</span>
               </div>
             </li>
           ))}

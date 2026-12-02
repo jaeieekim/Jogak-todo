@@ -13,31 +13,32 @@ module.exports = {
           strong: 'var(--color-border-strong)',
         },
         text: {
-          primary: 'var(--color-text-primary)',
-          secondary: 'var(--color-text-secondary)',
-          muted: 'var(--color-text-muted)',
-          dim: 'var(--color-text-dim)',
-          'on-brand': 'var(--color-text-on-brand)',
+          bold: 'var(--color-text-bold)',
+          default: 'var(--color-text-default)',
+          subtle: 'var(--color-text-subtle)',
+          subtler: 'var(--color-text-subtler)',
+          'on-primary': 'var(--color-text-on-primary)',
           'on-inverse': 'var(--color-text-on-inverse)',
         },
-        bg: {
-          default: 'var(--color-bg-default)',
-          alt: 'var(--color-bg-alt)',
-          surface: 'var(--color-bg-surface)',
-          tint: 'var(--color-bg-tint)',
-          inverse: 'var(--color-bg-inverse)',
+        background: {
+          default: 'var(--color-background-default)',
+          subtle: 'var(--color-background-subtle)',
         },
-        brand: {
-          primary: 'var(--color-brand-primary)',
-          hover: 'var(--color-brand-hover)',
-          pressed: 'var(--color-brand-pressed)',
-          soft: 'var(--color-brand-soft)',
+        surface: {
+          default: 'var(--color-surface-default)',
+          'primary-subtle': 'var(--color-surface-primary-subtle)',
+          inverse: 'var(--color-surface-inverse)',
+        },
+        action: {
+          primary: 'var(--color-action-primary)',
+          'primary-hover': 'var(--color-action-primary-hover)',
+          'primary-pressed': 'var(--color-action-primary-pressed)',
         },
         status: {
           success: 'var(--color-status-success)',
           warning: 'var(--color-status-warning)',
           danger: 'var(--color-status-danger)',
-          info: 'var(--color-status-info)',
+          information: 'var(--color-status-information)',
         },
         // 보관소(은하수) 전용 고정 다크 테마 — playful-todolist-ko.md 섹션 12.
         // 사용: bg-vault-sky-deep, text-vault-foreground 등. app/vault, components/vault 밖에서는 쓰지 않는다.

@@ -717,15 +717,15 @@ export default function HomePage() {
       (mascotState === MASCOT_STATE.IN_PROGRESS ? inProgressMessage : MASCOT_STATE_MESSAGES[mascotState]));
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-[480px] bg-bg-default">
+    <div className="mx-auto min-h-screen w-full max-w-[480px] bg-background-default">
       <div style={{ paddingBottom: 'calc(56px + var(--spacing-32))' }}>
         {/* 헤더 */}
         <header className="flex items-start justify-between px-20px pt-24px pb-8px">
           <div>
-            <h1 className="text-20 font-semibold text-text-primary">조각투두</h1>
-            <p className="text-14 font-normal text-text-muted">쪼개서 쉽게 시작하는 투두리스트</p>
+            <h1 className="text-20 font-semibold text-text-bold">조각투두</h1>
+            <p className="text-14 font-normal text-text-subtle">쪼개서 쉽게 시작하는 투두리스트</p>
           </div>
-          {/* 보조 버튼 스펙(bg-tint + brand-pressed 텍스트) 그대로 — 로그인 상태면 로그아웃으로 전환 */}
+          {/* 보조 버튼 스펙(surface-primary-subtle + action-primary-pressed 텍스트) 그대로 — 로그인 상태면 로그아웃으로 전환 */}
           <button
             type="button"
             onClick={async () => {
@@ -736,7 +736,7 @@ export default function HomePage() {
                 router.push('/login');
               }
             }}
-            className="shrink-0 rounded-8 bg-bg-tint px-12px py-8px text-14 font-medium text-brand-pressed"
+            className="shrink-0 rounded-8 bg-surface-primary-subtle px-12px py-8px text-14 font-medium text-action-primary-pressed"
           >
             {loggedIn ? '로그아웃' : '로그인'}
           </button>
@@ -775,28 +775,28 @@ export default function HomePage() {
               maxLength={50}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="예: 가계부 작성, 운동 가기, 영어 공부 …"
-              className="min-w-0 flex-1 rounded-12 bg-bg-surface px-20px py-16px text-17 font-normal text-text-primary outline-none placeholder:text-text-dim focus:ring-2 focus:ring-brand-primary"
+              className="min-w-0 flex-1 rounded-12 bg-surface-default px-20px py-16px text-17 font-normal text-text-bold outline-none placeholder:text-text-subtler focus:ring-2 focus:ring-action-primary"
             />
             <Button type="submit" disabled={!inputText.trim() || generating} className="shrink-0 px-20px">
               {generating ? '쪼개는 중이에요' : '할일 등록'}
             </Button>
           </form>
           <div className="relative flex items-center gap-4px px-4px pt-8px">
-            <p className="text-12 font-normal text-text-dim">
+            <p className="text-12 font-normal text-text-subtler">
               할일을 쉽게 시작할 수 있도록 작게 조각내어 드릴게요
             </p>
             <button
               type="button"
               aria-label="입력 안내"
               onClick={() => setShowInputInfoTooltip((v) => !v)}
-              className="flex h-16px w-16px shrink-0 items-center justify-center text-status-info"
+              className="flex h-16px w-16px shrink-0 items-center justify-center text-status-information"
             >
               <InfoIcon filled />
             </button>
             {showInputInfoTooltip && (
-              <div className="absolute left-4px top-full z-10 mt-4px flex w-full max-w-[320px] items-start gap-4px rounded-12 bg-bg-tint px-16px py-12px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
+              <div className="absolute left-4px top-full z-10 mt-4px flex w-full max-w-[320px] items-start gap-4px rounded-12 bg-surface-primary-subtle px-16px py-12px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
                 <span
-                  className="text-12 font-normal text-text-secondary"
+                  className="text-12 font-normal text-text-default"
                   style={{ lineHeight: 'var(--line-height-heading)' }}
                 >
                   할 일을 적을 때, '네일'보다 '네일 받기'처럼 적으면
@@ -806,7 +806,7 @@ export default function HomePage() {
                   type="button"
                   aria-label="닫기"
                   onClick={() => setShowInputInfoTooltip(false)}
-                  className="flex h-16px w-16px shrink-0 items-center justify-center text-text-dim"
+                  className="flex h-16px w-16px shrink-0 items-center justify-center text-text-subtler"
                 >
                   <CloseIcon size={14} />
                 </button>
@@ -821,7 +821,7 @@ export default function HomePage() {
                   key={text}
                   type="button"
                   onClick={() => setInputText(text)}
-                  className="shrink-0 whitespace-nowrap rounded-full bg-bg-tint px-12px py-8px text-14 font-medium text-brand-pressed"
+                  className="shrink-0 whitespace-nowrap rounded-full bg-surface-primary-subtle px-12px py-8px text-14 font-medium text-action-primary-pressed"
                 >
                   {text}
                 </button>
@@ -835,14 +835,14 @@ export default function HomePage() {
           {/* 이어가기(V1.3) — 날짜 바뀐 뒤 첫 접속 때만, 최근 3일 내 미완료 할 일을 칩으로 재노출 */}
           {carryoverVisible && carryoverVisible.length > 0 && (
             <div
-              className="mb-24px rounded-12 bg-bg-tint px-20px py-20px"
+              className="mb-24px rounded-12 bg-surface-primary-subtle px-20px py-20px"
               style={{
                 transform: `perspective(800px) rotateY(${carryoverFlip ? 360 : 0}deg)`,
                 transition: carryoverFlip ? 'transform 0.6s ease' : 'none',
               }}
             >
               <div className="flex items-start justify-between gap-8px">
-                <p className="text-15 font-medium text-text-primary">
+                <p className="text-15 font-medium text-text-bold">
                   <span className="text-status-warning">✦</span> 잠깐, 아직 남은 할 일이 있어요.{' '}
                   <span className="whitespace-nowrap">이어서 해볼까요?</span>
                 </p>
@@ -850,12 +850,12 @@ export default function HomePage() {
                   type="button"
                   aria-label="닫기"
                   onClick={dismissCarryover}
-                  className="flex h-24px w-24px shrink-0 items-center justify-center rounded-8 text-text-dim transition duration-[96ms] ease-out active:scale-[0.98]"
+                  className="flex h-24px w-24px shrink-0 items-center justify-center rounded-8 text-text-subtler transition duration-[96ms] ease-out active:scale-[0.98]"
                 >
                   <CloseIcon size={16} />
                 </button>
               </div>
-              <p className="text-14 font-normal text-text-muted">
+              <p className="text-14 font-normal text-text-subtle">
                 남은 일은 조금이에요. 이어갈 수 있도록 응원해줄게요!
               </p>
               <div className="mt-12px flex flex-wrap gap-8px">
@@ -869,7 +869,7 @@ export default function HomePage() {
                       type="button"
                       disabled={carryoverLoadingKey !== null}
                       onClick={() => consumeCarryoverItem(dateKey, todo)}
-                      className="flex shrink-0 items-center gap-4px whitespace-nowrap rounded-full bg-bg-default px-12px py-8px text-14 font-medium text-brand-pressed disabled:opacity-60"
+                      className="flex shrink-0 items-center gap-4px whitespace-nowrap rounded-full bg-background-default px-12px py-8px text-14 font-medium text-action-primary-pressed disabled:opacity-60"
                     >
                       {loading ? (
                         '쪼개는 중…'
@@ -889,7 +889,7 @@ export default function HomePage() {
               </div>
             </div>
           )}
-          <h2 className="pb-24px text-17 font-medium text-text-secondary">{listTitle}</h2>
+          <h2 className="pb-24px text-17 font-medium text-text-default">{listTitle}</h2>
           {incompleteTodos.length === 0 ? null : (
             <ul className="flex flex-col gap-12px">
               {incompleteTodos.map((todo) => {
@@ -928,7 +928,7 @@ export default function HomePage() {
           {/* 완료한 할 일 — 메인 할 일 체크까지 끝난 것만. 스텝만 다 하고 메인 체크 전이면 위 "오늘 할 일"에 그대로 남는다. */}
           {completedTodos.length > 0 && (
             <div className="pt-32px">
-              <h2 className="pb-24px text-17 font-medium text-text-secondary">완료한 할 일 {completedTodos.length}개</h2>
+              <h2 className="pb-24px text-17 font-medium text-text-default">완료한 할 일 {completedTodos.length}개</h2>
               <ul className="flex flex-col gap-12px">
                 {completedTodos.map((todo) => {
                   const isEditing = editModeId === todo.id;
@@ -973,7 +973,7 @@ export default function HomePage() {
           className="fixed inset-x-0 z-30 mx-auto w-full max-w-[480px] px-20px"
           style={{ bottom: 'calc(56px + var(--spacing-16))' }}
         >
-          <div className="w-full rounded-12 bg-bg-inverse px-20px py-20px text-center text-15 font-medium text-text-on-inverse shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
+          <div className="w-full rounded-12 bg-surface-inverse px-20px py-20px text-center text-15 font-medium text-text-on-inverse shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
             {toast}
           </div>
         </div>
@@ -1018,19 +1018,19 @@ export default function HomePage() {
             className="absolute inset-0 cursor-default"
             style={{ background: 'rgba(25, 31, 40, 0.4)' }}
           />
-          <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[480px] rounded-t-16 bg-bg-default p-20px pb-32px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
+          <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[480px] rounded-t-16 bg-background-default p-20px pb-32px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
             <div className="flex items-start justify-between pb-4px">
-              <h2 className="text-17 font-semibold text-text-primary">첫 할 일을 해냈어요!</h2>
+              <h2 className="text-17 font-semibold text-text-bold">첫 할 일을 해냈어요!</h2>
               <button
                 type="button"
                 aria-label="닫기"
                 onClick={handleFeedbackDismiss}
-                className="flex h-32px w-32px shrink-0 items-center justify-center rounded-8 text-text-dim transition duration-[96ms] ease-out active:scale-[0.98]"
+                className="flex h-32px w-32px shrink-0 items-center justify-center rounded-8 text-text-subtler transition duration-[96ms] ease-out active:scale-[0.98]"
               >
                 <CloseIcon />
               </button>
             </div>
-            <p className="pb-24px text-15 font-normal text-text-secondary">
+            <p className="pb-24px text-15 font-normal text-text-default">
               할 일을 시작하는 데 도움이 됐나요?
             </p>
             <div className="flex flex-col items-center gap-8px pb-32px">
@@ -1050,7 +1050,7 @@ export default function HomePage() {
               </div>
               {/* 라벨 — 선택 전에도 고정 높이로 자리 확보(레이아웃 흔들림 방지) */}
               <div className="flex h-24px items-center justify-center">
-                <span className="text-15 font-normal text-text-secondary">
+                <span className="text-15 font-normal text-text-default">
                   {feedbackRating ? RATING_LABELS[feedbackRating] : ''}
                 </span>
               </div>
@@ -1066,8 +1066,8 @@ export default function HomePage() {
       {resplitAlertTodoId && (
         <div className="fixed inset-0 z-40">
           <div className="absolute inset-0" style={{ background: 'rgba(25, 31, 40, 0.4)' }} />
-          <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[480px] rounded-t-16 bg-bg-default p-20px pb-32px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
-            <h2 className="pb-4px text-17 font-semibold text-text-primary">
+          <div className="absolute inset-x-0 bottom-0 mx-auto w-full max-w-[480px] rounded-t-16 bg-background-default p-20px pb-32px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
+            <h2 className="pb-4px text-17 font-semibold text-text-bold">
               할 일이 바뀌었어요. 미니스텝은 어떻게 할까요?
             </h2>
             <div className="flex flex-col gap-8px pt-16px">
@@ -1107,7 +1107,7 @@ function StarIcon({ filled, size = 24 }) {
       height={size}
       viewBox="0 0 24 24"
       fill={filled ? 'currentColor' : 'none'}
-      className={filled ? 'text-brand-primary' : 'text-border-strong'}
+      className={filled ? 'text-action-primary' : 'text-border-strong'}
     >
       <path
         d="M12 3.5L14.8 9.2L21 10.1L16.5 14.5L17.6 20.7L12 17.7L6.4 20.7L7.5 14.5L3 10.1L9.2 9.2L12 3.5Z"
@@ -1139,11 +1139,11 @@ function InfoIcon({ filled = false }) {
         <circle cx="12" cy="12" r="10" fill="currentColor" />
         <path
           d="M12 11V17"
-          stroke="var(--color-bg-default)"
+          stroke="var(--color-background-default)"
           strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx="12" cy="7.5" r="1.25" fill="var(--color-bg-default)" />
+        <circle cx="12" cy="7.5" r="1.25" fill="var(--color-background-default)" />
       </svg>
     );
   }

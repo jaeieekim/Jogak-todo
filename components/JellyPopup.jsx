@@ -38,9 +38,9 @@ export default function JellyPopup({ kind, count, isFirstEver, bonusType, conste
             />
           ))}
         </div>
-        <h2 className="text-center text-17 font-semibold text-text-primary">{headline}</h2>
+        <h2 className="text-center text-17 font-semibold text-text-bold">{headline}</h2>
         {!isBonus && isFirstEver && (
-          <p className="pt-8px text-center text-15 font-normal text-text-secondary">
+          <p className="pt-8px text-center text-15 font-normal text-text-default">
             별조각을 모아 별자리를 만들고
             <br />
             캐릭터 젤리를 얻을 수 있어요.
@@ -58,8 +58,8 @@ export default function JellyPopup({ kind, count, isFirstEver, bonusType, conste
   if (kind === 'gift_arrived') {
     return (
       <PopupShell onClose={onClose}>
-        <h2 className="text-center text-17 font-semibold text-text-primary">캐릭터 젤리 선물이 도착했어요</h2>
-        <p className="pt-8px text-center text-15 font-normal text-text-secondary">
+        <h2 className="text-center text-17 font-semibold text-text-bold">캐릭터 젤리 선물이 도착했어요</h2>
+        <p className="pt-8px text-center text-15 font-normal text-text-default">
           내가 보낸 초대로 친구가 들어왔어요.
           <br />
           젤리를 받으러 가볼까요?
@@ -77,10 +77,10 @@ export default function JellyPopup({ kind, count, isFirstEver, bonusType, conste
     const headline = kind === 'login_bonus' ? '검은고양이 젤리를 받았어요!' : '별자리가 완성되었어요!';
     return (
       <PopupShell onClose={onClose}>
-        <h2 className="text-center text-17 font-semibold text-text-primary">{headline}</h2>
+        <h2 className="text-center text-17 font-semibold text-text-bold">{headline}</h2>
         {kind === 'completed' && constellationName && (
           // 카탈로그 이름은 전부 "~자리"로 끝나(모음 받침) 조사는 항상 "가"
-          <p className="pt-8px text-center text-15 font-normal text-text-secondary">{constellationName}가 완성됐어요</p>
+          <p className="pt-8px text-center text-15 font-normal text-text-default">{constellationName}가 완성됐어요</p>
         )}
         <div className="pt-16px">
           <JellyMarquee />
@@ -107,12 +107,12 @@ function PopupShell({ onClose, children }) {
         className="absolute inset-0 cursor-default"
         style={{ background: 'rgba(25, 31, 40, 0.4)' }}
       />
-      <div className="relative w-full max-w-[360px] overflow-hidden rounded-24 bg-bg-default p-24px pt-32px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
+      <div className="relative w-full max-w-[360px] overflow-hidden rounded-24 bg-background-default p-24px pt-32px shadow-[0_8px_24px_rgba(25,31,40,0.08)]">
         <button
           type="button"
           aria-label="닫기"
           onClick={onClose}
-          className="absolute right-16px top-16px z-10 flex h-32px w-32px items-center justify-center rounded-8 text-text-dim transition duration-[96ms] ease-out active:scale-[0.98]"
+          className="absolute right-16px top-16px z-10 flex h-32px w-32px items-center justify-center rounded-8 text-text-subtler transition duration-[96ms] ease-out active:scale-[0.98]"
         >
           <CloseIcon />
         </button>

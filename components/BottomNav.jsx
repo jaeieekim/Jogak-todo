@@ -9,13 +9,13 @@ export default function BottomNav({ active }) {
   const router = useRouter();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg-default">
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background-default">
       <div className="mx-auto flex h-[56px] w-full max-w-[480px]">
         <button
           type="button"
           onClick={() => router.push('/')}
           className={`flex flex-1 flex-col items-center justify-center gap-4px ${
-            active === 'home' ? 'text-brand-primary' : 'text-text-dim'
+            active === 'home' ? 'text-action-primary' : 'text-text-subtler'
           }`}
         >
           <HomeIcon />
@@ -26,7 +26,7 @@ export default function BottomNav({ active }) {
           aria-label="기록·리포트 보관소"
           onClick={() => router.push('/vault')}
           className={`flex flex-1 flex-col items-center justify-center gap-4px ${
-            active === 'vault' ? 'text-brand-primary' : 'text-text-dim'
+            active === 'vault' ? 'text-action-primary' : 'text-text-subtler'
           }`}
         >
           <VaultIcon />
